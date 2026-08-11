@@ -1,0 +1,588 @@
+/* ================================
+   GLOBAL RESET
+================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+body {
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    background: rgb(5, 7, 30);
+    color: white;
+}
+
+
+/* ================================
+   CHAT CONTAINER
+================================ */
+
+.chat-container {
+    width: 100%;
+    height: 80%;
+    padding: 30px 35px;
+
+    background:
+        radial-gradient(
+            circle at 15% 20%,
+            rgba(90, 55, 190, 0.18),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 85% 70%,
+            rgba(40, 80, 200, 0.12),
+            transparent 30%
+        ),
+        rgb(8, 11, 46);
+
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+
+    font-size: 20px;
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    scroll-behavior: smooth;
+}
+
+
+/* ================================
+   CUSTOM SCROLLBAR
+================================ */
+
+.chat-container::-webkit-scrollbar {
+    width: 7px;
+}
+
+.chat-container::-webkit-scrollbar-track {
+    background: rgb(8, 11, 46);
+}
+
+.chat-container::-webkit-scrollbar-thumb {
+    background: rgb(70, 50, 160);
+    border-radius: 20px;
+}
+
+.chat-container::-webkit-scrollbar-thumb:hover {
+    background: rgb(100, 70, 210);
+}
+
+
+/* ================================
+   USER CHAT BOX
+================================ */
+
+.user-chat-box {
+    width: 60%;
+    position: relative;
+    left: 40%;
+
+    animation: userMessage 0.4s ease;
+}
+
+@keyframes userMessage {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+
+/* ================================
+   AI CHAT BOX
+================================ */
+
+.ai-chat-box {
+    width: 60%;
+    position: relative;
+
+    animation: aiMessage 0.4s ease;
+}
+
+@keyframes aiMessage {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+
+/* ================================
+   USER MESSAGE
+================================ */
+
+.user-chat-area {
+    width: 90%;
+    padding: 18px 24px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgb(45, 30, 100),
+            rgb(75, 40, 170)
+        );
+
+    color: rgb(255, 255, 255);
+
+    border: 1px solid rgba(140, 100, 255, 0.45);
+
+    border-radius: 28px 5px 28px 28px;
+
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, 0.35),
+        inset 0 1px 1px rgba(255, 255, 255, 0.08);
+
+    display: flex;
+    gap: 10px;
+    flex-direction: column;
+
+    transition: all 0.3s ease;
+}
+
+
+/* USER MESSAGE HOVER */
+
+.user-chat-area:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.45),
+        0 0 20px rgba(100, 60, 220, 0.18);
+}
+
+
+/* ================================
+   USER IMAGE
+================================ */
+
+#userImage {
+    position: absolute;
+    right: 0;
+
+    width: 55px;
+    height: 55px;
+
+    object-fit: cover;
+
+    border-radius: 50%;
+
+    border: 2px solid rgb(110, 75, 220);
+
+    box-shadow:
+        0 0 12px rgba(100, 60, 220, 0.6);
+
+    filter: drop-shadow(2px 3px 8px rgba(0, 0, 0, 0.7));
+
+    transition: all 0.3s ease;
+}
+
+#userImage:hover {
+    transform: scale(1.08);
+
+    box-shadow:
+        0 0 20px rgba(130, 90, 255, 0.8);
+}
+
+
+/* ================================
+   AI MESSAGE
+================================ */
+
+.ai-chat-area {
+    width: 90%;
+    padding: 18px 24px;
+
+    position: relative;
+    left: 10%;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgb(45, 30, 115),
+            rgb(65, 40, 155)
+        );
+
+    color: rgb(255, 255, 255);
+
+    border: 1px solid rgba(120, 85, 230, 0.45);
+
+    border-radius: 5px 28px 28px 28px;
+
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, 0.35),
+        inset 0 1px 1px rgba(255, 255, 255, 0.08);
+
+    transition: all 0.3s ease;
+}
+
+
+/* AI HOVER */
+
+.ai-chat-area:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.45),
+        0 0 20px rgba(90, 60, 210, 0.2);
+}
+
+
+/* ================================
+   AI IMAGE
+================================ */
+
+#aiImage {
+    position: absolute;
+    left: 0;
+
+    width: 55px;
+    height: 55px;
+
+    object-fit: cover;
+
+    border-radius: 50%;
+
+    border: 2px solid rgb(50, 120, 255);
+
+    box-shadow:
+        0 0 15px rgba(40, 100, 255, 0.55);
+
+    filter: drop-shadow(2px 3px 8px rgba(0, 0, 0, 0.7));
+
+    transition: all 0.3s ease;
+}
+
+#aiImage:hover {
+    transform: scale(1.08);
+
+    box-shadow:
+        0 0 22px rgba(50, 130, 255, 0.8);
+}
+
+
+/* ================================
+   IMAGE UPLOAD
+================================ */
+
+.chooseimg {
+    width: 30%;
+    border-radius: 20px;
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+
+    box-shadow:
+        0 5px 20px rgba(0, 0, 0, 0.4);
+}
+
+.choose {
+    width: 50px;
+    height: 50px;
+
+    border-radius: 50%;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+.choose:hover {
+    transform: scale(1.08);
+
+    box-shadow:
+        0 0 18px rgba(100, 70, 230, 0.7);
+}
+
+
+/* ================================
+   BOTTOM PROMPT AREA
+================================ */
+
+.prompt-area {
+    width: 100%;
+    height: 20%;
+
+    padding: 15px 30px;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgb(8, 11, 46),
+            rgb(5, 7, 30)
+        );
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 15px;
+
+    border-top: 1px solid rgba(100, 80, 200, 0.15);
+}
+
+
+/* ================================
+   INPUT BOX
+================================ */
+
+.prompt-area input {
+    width: 55%;
+    height: 65px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgb(15, 15, 45),
+            rgb(20, 15, 55)
+        );
+
+    outline: none;
+
+    border: 1px solid rgba(100, 75, 200, 0.4);
+
+    border-radius: 35px;
+
+    padding: 20px 25px;
+
+    color: rgb(255, 255, 255);
+
+    font-size: 18px;
+
+    box-shadow:
+        0 5px 20px rgba(0, 0, 0, 0.4),
+        inset 0 1px 1px rgba(255, 255, 255, 0.04);
+
+    transition: all 0.3s ease;
+}
+
+
+/* INPUT PLACEHOLDER */
+
+.prompt-area input::placeholder {
+    color: rgb(150, 150, 175);
+}
+
+
+/* INPUT FOCUS */
+
+.prompt-area input:focus {
+    border: 1px solid rgb(100, 70, 220);
+
+    box-shadow:
+        0 0 15px rgba(100, 70, 220, 0.3),
+        0 5px 20px rgba(0, 0, 0, 0.4);
+}
+
+
+/* ================================
+   SEND BUTTON
+================================ */
+
+.prompt-area button {
+    width: 62px;
+    height: 62px;
+
+    border-radius: 50%;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgb(70, 40, 170),
+            rgb(110, 60, 220)
+        );
+
+    border: 1px solid rgba(180, 150, 255, 0.3);
+
+    box-shadow:
+        0 5px 20px rgba(50, 30, 150, 0.5);
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* SEND BUTTON HOVER */
+
+.prompt-area button:hover {
+    transform: scale(1.08);
+
+    background:
+        linear-gradient(
+            135deg,
+            rgb(90, 55, 200),
+            rgb(130, 75, 240)
+        );
+
+    box-shadow:
+        0 0 25px rgba(100, 65, 220, 0.7);
+}
+
+
+/* SEND BUTTON CLICK */
+
+.prompt-area button:active {
+    transform: scale(0.95);
+}
+
+
+/* ================================
+   IMAGE BUTTON / UPLOAD
+================================ */
+
+#image {
+    width: 62px;
+    height: 62px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: rgb(15, 15, 45);
+
+    border: 1px solid rgba(100, 75, 200, 0.4);
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+#image:hover {
+    transform: scale(1.08);
+
+    border-color: rgb(100, 70, 220);
+
+    box-shadow:
+        0 0 20px rgba(100, 70, 220, 0.5);
+}
+
+
+/* ================================
+   LOADING ANIMATION
+================================ */
+
+.load {
+    filter: drop-shadow(
+        0 0 10px
+        rgba(100, 80, 255, 0.8)
+    );
+}
+
+
+/* ================================
+   MOBILE RESPONSIVE
+================================ */
+
+@media (max-width: 900px) {
+
+    .user-chat-box {
+        width: 75%;
+        left: 25%;
+    }
+
+    .ai-chat-box {
+        width: 75%;
+    }
+
+    .prompt-area input {
+        width: 60%;
+    }
+}
+
+
+@media (max-width: 600px) {
+
+    .chat-container {
+        height: 80%;
+        padding: 20px 12px;
+        gap: 18px;
+    }
+
+    .user-chat-box {
+        width: 85%;
+        left: 15%;
+    }
+
+    .ai-chat-box {
+        width: 85%;
+    }
+
+    .user-chat-area,
+    .ai-chat-area {
+        width: 90%;
+        padding: 15px 18px;
+        font-size: 16px;
+    }
+
+    .prompt-area {
+        padding: 10px;
+        gap: 8px;
+    }
+
+    .prompt-area input {
+        width: 65%;
+        height: 55px;
+        font-size: 15px;
+        padding: 15px;
+    }
+
+    .prompt-area button,
+    #image {
+        width: 52px;
+        height: 52px;
+    }
+
+    #userImage,
+    #aiImage {
+        width: 45px;
+        height: 45px;
+    }
+}
+
+
+/* ================================
+   VERY SMALL MOBILE
+================================ */
+
+@media (max-width: 400px) {
+
+    .user-chat-box,
+    .ai-chat-box {
+        width: 95%;
+    }
+
+    .user-chat-box {
+        left: 5%;
+    }
+
+    .prompt-area input {
+        width: 60%;
+    }
+
+    .prompt-area button,
+    #image {
+        width: 48px;
+        height: 48px;
+    }
+}

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Modern AI Assistant Chatbot">
+
+    <title>AI Assistant</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="styles.css">
+
+</head>
+
+
+<body>
+
+    <!-- =========================
+         CHAT CONTAINER
+    ========================== -->
+
+    <main class="chat-container">
+
+        <!-- AI Welcome Message -->
+
+        <div class="ai-chat-box">
+
+            <img
+                src="ai.png"
+                alt="AI Assistant"
+                id="aiImage"
+                width="50"
+                height="50"
+            >
+
+            <div class="ai-chat-area">
+
+                <p>
+                    👋 Hello! I'm your AI Assistant.
+                </p>
+
+                <p>
+                    How can I help you today?
+                </p>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- =========================
+         PROMPT AREA
+    ========================== -->
+
+    <footer class="prompt-area">
+
+        <!-- Image Upload -->
+
+        <button
+            type="button"
+            id="image"
+            aria-label="Upload an image"
+        >
+
+            <img
+                src="img.svg"
+                alt="Upload image"
+            >
+
+            <input
+                type="file"
+                id="imageInput"
+                accept="image/*"
+                hidden
+            >
+
+        </button>
+
+
+        <!-- Message Input -->
+
+        <input
+            type="text"
+            id="prompt"
+            placeholder="Ask me anything..."
+            autocomplete="off"
+        >
+
+
+        <!-- Send Button -->
+
+        <button
+            type="button"
+            id="submit"
+            aria-label="Send message"
+        >
+
+            <img
+                src="submit.svg"
+                alt="Send"
+            >
+
+        </button>
+
+    </footer>
+
+
+    <!-- =========================
+         MARKDOWN SUPPORT
+    ========================== -->
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================== -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
